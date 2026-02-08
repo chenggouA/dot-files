@@ -19,6 +19,12 @@
 ### 全新安装
 
 ```bash
+# 先手动安装 Zsh（脚本不会安装 zsh）
+# Ubuntu/Debian: sudo apt-get install -y zsh
+# Fedora:        sudo dnf install -y zsh
+# Arch:          sudo pacman -S zsh
+# macOS:         brew install zsh
+
 # 克隆仓库
 git clone --recursive https://github.com/chenggouA/dotfiles.git ~/dotfiles
 
@@ -73,10 +79,11 @@ git push
 3. 创建必要的目录
 4. 备份现有配置文件（如果存在）
 5. 安装 Oh My Zsh（如果未安装）
-6. 同步 `.zshrc` 到主目录
-7. 创建插件和主题的符号链接到 Oh My Zsh
-8. 创建 Neovim 配置的符号链接到 `~/.config/nvim`
-9. 同步 Powerlevel10k 主题配置（`.p10k.zsh`）到主目录
+6. 尝试将默认 shell 切换为 zsh（前提是已安装 zsh）
+7. 同步 `.zshrc` 到主目录
+8. 创建插件和主题的符号链接到 Oh My Zsh
+9. 创建 Neovim 配置的符号链接到 `~/.config/nvim`
+10. 同步 Powerlevel10k 主题配置（`.p10k.zsh`）到主目录
 
 ## 手动安装
 
@@ -173,6 +180,19 @@ dotfiles/
 - Curl (用于安装 Oh My Zsh)
 - Neovim (可选，如果使用 nvim 配置)
 
+### Zsh 必须手动安装
+
+本仓库依赖 Zsh，但不会自动安装 Zsh。本安装脚本只会尝试把默认 shell 切换为 zsh，
+前提是系统已经安装了 zsh。
+
+```bash
+# 安装示例（任选其一）
+# Ubuntu/Debian: sudo apt-get install -y zsh
+# Fedora:        sudo dnf install -y zsh
+# Arch:          sudo pacman -S zsh
+# macOS:         brew install zsh
+```
+
 ## Powerlevel10k 配置
 
 本 dotfiles 已经包含了预配置的 Powerlevel10k 主题样式（`.p10k.zsh`），安装脚本会自动同步到 `~/.p10k.zsh`。
@@ -223,6 +243,16 @@ mkdir -p ~/.config
 
 ```bash
 chmod +x install.sh
+```
+
+### Bash 中 source ~/.zshrc 报错
+
+`.zshrc` 和 `.p10k.zsh` 使用了 Zsh 语法，不能在 Bash 中 `source`。
+请先进入 zsh 再加载：
+
+```bash
+zsh
+source ~/.zshrc
 ```
 
 ## 自定义

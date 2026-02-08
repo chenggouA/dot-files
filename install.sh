@@ -63,15 +63,32 @@ backup_file() {
     fi
 }
 
-# Install Oh My Zsh if not present
+# Install Oh My Zsh if not present or incomplete
 echo ""
 echo -e "${GREEN}Step 4: Checking Oh My Zsh installation${NC}"
-if [ ! -d "$HOME/.oh-my-zsh" ]; then
+if [ ! -d "$HOME/.oh-my-zsh" ] || [ ! -f "$HOME/.oh-my-zsh/oh-my-zsh.sh" ]; then
     print_warning "Oh My Zsh not found. Installing..."
     sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
     print_status "Oh My Zsh installed"
 else
     print_status "Oh My Zsh already installed"
+fi
+
+# Ensure default shell is zsh
+echo ""
+echo -e "${GREEN}Step 4.5: Ensuring default shell is zsh${NC}"
+if [ -n "$SHELL" ] && [ "$(basename "$SHELL")" != "zsh" ]; then
+    if command -v zsh >/dev/null 2>&1; then
+        if chsh -s "$(command -v zsh)"; then
+            print_status "Default shell changed to zsh"
+        else
+            print_warning "Could not change default shell to zsh (permission required)"
+        fi
+    else
+        print_warning "zsh not found. Please install zsh first"
+    fi
+else
+    print_status "Default shell already set to zsh"
 fi
 
 # Sync zsh configuration
